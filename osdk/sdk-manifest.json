@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kosatsu-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKosatsu",
+  "ontologySha256": "d2bc1eaa6d3fae5e0cd7f057a12dd9bac3d29dbce406cc969e5a39a95fa9e617",
+  "ontologyMetadataSha256": "7c92842564450698784ccfdf69e21535a0c1a73af337b799c69bc32efc2cb910",
+  "sdkTreeSha256": "8f16ad2a7011e768082953057b25cd469d6f1de97b70013d94e35df70c02b0f1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "13a5e393a8120c6c2fc1b039e493791bbdc929c16b935ab37b1edac370bdb3c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ffd11ea88ecdaede9ef141774c466c0c0bdbcd73fc2983a9758c25620152faf9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a45bae302b6935d42a0018743159e9233077984f5cfced242af2482ac4c359ee"
+    },
+    {
+      "path": "sdk/ontology/actions/fileCompetingClaim.ts",
+      "sha256": "72daeceb3fe8ea71aeb4c1dd5456812b14b40eb359fb9cd4d63ba9c34df1d6a8"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestDesignationNotice.ts",
+      "sha256": "bfcd5730cbb1d51f8fb4511e04be9d3bf386aad79b6126975d8b1e01e55ac332"
+    },
+    {
+      "path": "sdk/ontology/actions/linkNetworkPost.ts",
+      "sha256": "15c482b12be39bda57fba6a7eb98d9c3eebbca4ef4a211e468e84d7bb1c3c74e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDelistingEvent.ts",
+      "sha256": "2c8f164810105c52d87b5c72057490cee6c097681ad273c040314c0cc56ef237"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAssertingAuthority.ts",
+      "sha256": "68ea2033856229e5ec11fb9237fae2a41da78580eb4379f2362d742259d2873d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ae12f66d656b8fef9545be487bfb7572d5a1313d77ebc5aea18a977b42d7135d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7809b0db7f1607f367117536162e59cf707d5960fe9153907599218129712545"
+    },
+    {
+      "path": "sdk/ontology/objects/AssertingAuthority.ts",
+      "sha256": "d3ee3e21a13eb6ab5c34fe915636d6df5d70fa252764cc7527be4ba66523f587"
+    },
+    {
+      "path": "sdk/ontology/objects/CompetingClaimView.ts",
+      "sha256": "6c9ea8dba4539f59983d136118a735b7bc7d1164f86d09a9f8cbe70ca847b64c"
+    },
+    {
+      "path": "sdk/ontology/objects/DelistingEvent.ts",
+      "sha256": "b2de471c758bd91db5d1f86907d9c44c6fb94cd66ff98e5a758d7910123f9b24"
+    },
+    {
+      "path": "sdk/ontology/objects/DesignationNotice.ts",
+      "sha256": "54d71627c7bef9af3436b2a604d8a6ef4a999a02aec67cdcc7bfbe53201cbea5"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkPost.ts",
+      "sha256": "631325360271f59476ed67f602293d79b33db5f3593b7b2040e29eca7ef95544"
+    },
+    {
+      "path": "sdk/ontology/objects/SubjectEntity.ts",
+      "sha256": "2cfacbad22dda852cb947287958954fcc1aae9b2c0af4f3c9657a3788336b5a5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kosatsu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kosatsusanctionsobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kosatsu")
+  (:iri-base "https://itonami.cloud/ns/kosatsu-sanctions-observatory#")
+
+  (class :kosatsu-sanctions-observatory/SubjectEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/entityId)
+    (:required [:kosatsu-sanctions-observatory/entityId :kosatsu-sanctions-observatory/displayName :kosatsu-sanctions-observatory/entityType :kosatsu-sanctions-observatory/jurisdictionCode :kosatsu-sanctions-observatory/firstSeenTimestamp :kosatsu-sanctions-observatory/postId])
+    (:invariant "A DesignationNotice must have at least one DelistingEvent before isActive transitions to false.")
+    (:meaning "governs the state transitions of a DesignationNotice from issuance through delisting"))
+
+  (class :kosatsu-sanctions-observatory/DesignationNotice
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/noticeId)
+    (:required [:kosatsu-sanctions-observatory/noticeId :kosatsu-sanctions-observatory/issuingAuthority :kosatsu-sanctions-observatory/designationType :kosatsu-sanctions-observatory/legalBasis :kosatsu-sanctions-observatory/issuedTimestamp :kosatsu-sanctions-observatory/isActive :kosatsu-sanctions-observatory/entityId :kosatsu-sanctions-observatory/authorityId])
+    (:invariant "A DesignationNotice cannot exist without an associated AssertingAuthority link.")
+    (:meaning "ensures every DesignationNotice is linked to exactly one AssertingAuthority"))
+
+  (class :kosatsu-sanctions-observatory/DelistingEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/delistingId)
+    (:required [:kosatsu-sanctions-observatory/delistingId :kosatsu-sanctions-observatory/reasonCode :kosatsu-sanctions-observatory/effectiveTimestamp :kosatsu-sanctions-observatory/recordedBy :kosatsu-sanctions-observatory/noticeId])
+    (:invariant "Multiple CompetingClaimViews may coexist for the same SubjectEntity without contradiction.")
+    (:meaning "guarantees that competing claims are never resolved into a single verdict"))
+
+  (class :kosatsu-sanctions-observatory/CompetingClaimView
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/claimViewId)
+    (:required [:kosatsu-sanctions-observatory/claimViewId :kosatsu-sanctions-observatory/claimantAuthority :kosatsu-sanctions-observatory/claimPosition :kosatsu-sanctions-observatory/confidenceLevel :kosatsu-sanctions-observatory/filedTimestamp :kosatsu-sanctions-observatory/entityId])
+    (:invariant "DelistingEvents are append-only and cannot be modified after recording.")
+    (:meaning "preserves immutable event history across designations and delistings"))
+
+  (class :kosatsu-sanctions-observatory/NetworkPost
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/postId)
+    (:required [:kosatsu-sanctions-observatory/postId :kosatsu-sanctions-observatory/platformSource :kosatsu-sanctions-observatory/postContent :kosatsu-sanctions-observatory/postedTimestamp :kosatsu-sanctions-observatory/isVerified])
+    (:invariant "A NetworkPost with isVerified=false must not influence designation confidence scores.")
+    (:meaning "tracks verification status of network posts referencing subject entities"))
+
+  (class :kosatsu-sanctions-observatory/AssertingAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:kosatsu-sanctions-observatory/DomainGovernedArtifact])
+    (:primary-key :kosatsu-sanctions-observatory/authorityId)
+    (:required [:kosatsu-sanctions-observatory/authorityId :kosatsu-sanctions-observatory/authorityName :kosatsu-sanctions-observatory/authorityType :kosatsu-sanctions-observatory/didIdentifier :kosatsu-sanctions-observatory/activeSinceTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An authority that asserts jurisdiction or attribution over designations and claims."))
+
+  (relation :kosatsu-sanctions-observatory/subjectEntityDesignation
+    (:from :kosatsu-sanctions-observatory/SubjectEntity)
+    (:to :kosatsu-sanctions-observatory/DesignationNotice)
+    (:foreign-key :kosatsu-sanctions-observatory/entityId))
+
+  (relation :kosatsu-sanctions-observatory/designationDelisting
+    (:from :kosatsu-sanctions-observatory/DesignationNotice)
+    (:to :kosatsu-sanctions-observatory/DelistingEvent)
+    (:foreign-key :kosatsu-sanctions-observatory/noticeId))
+
+  (relation :kosatsu-sanctions-observatory/subjectEntityCompetingClaim
+    (:from :kosatsu-sanctions-observatory/SubjectEntity)
+    (:to :kosatsu-sanctions-observatory/CompetingClaimView)
+    (:foreign-key :kosatsu-sanctions-observatory/entityId))
+
+  (relation :kosatsu-sanctions-observatory/networkPostSubjectEntity
+    (:from :kosatsu-sanctions-observatory/NetworkPost)
+    (:to :kosatsu-sanctions-observatory/SubjectEntity)
+    (:foreign-key :kosatsu-sanctions-observatory/postId))
+
+  (relation :kosatsu-sanctions-observatory/assertingAuthorityDesignation
+    (:from :kosatsu-sanctions-observatory/AssertingAuthority)
+    (:to :kosatsu-sanctions-observatory/DesignationNotice)
+    (:foreign-key :kosatsu-sanctions-observatory/authorityId))
+
+  (action :kosatsu-sanctions-observatory/ingest-designation-notice
+    (:target :kosatsu-sanctions-observatory/DesignationNotice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a designation notice record from an external feed."))
+
+  (action :kosatsu-sanctions-observatory/record-delisting-event
+    (:target :kosatsu-sanctions-observatory/DelistingEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a delisting event against an existing designation notice."))
+
+  (action :kosatsu-sanctions-observatory/file-competing-claim
+    (:target :kosatsu-sanctions-observatory/CompetingClaimView)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new competing claim view for a subject entity."))
+
+  (action :kosatsu-sanctions-observatory/link-network-post
+    (:target :kosatsu-sanctions-observatory/NetworkPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Associate a network post with a subject entity or designation."))
+
+  (action :kosatsu-sanctions-observatory/register-asserting-authority
+    (:target :kosatsu-sanctions-observatory/AssertingAuthority)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an asserting authority record with DID verification."))
+
+)

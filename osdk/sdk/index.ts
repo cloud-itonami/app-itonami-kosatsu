@@ -15,7 +15,9 @@ export {
   CompetingClaimView,
   DelistingEvent,
   DesignationNotice,
+  RepositoryAnchor,
   NetworkPost,
+  SekaiShushuDomain,
   SubjectEntity,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

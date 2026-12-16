@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,126 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kosatsu under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objDesignationNotice = defineObject({
+  apiName: "DesignationNotice",
+  displayName: "Designation Notice",
+  pluralDisplayName: "Designation Notices",
+  description: "A formal sanctions or crime designation event issued by an asserting authority, preserving the original notice text and provenance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    noticeText: str(),
+    issuanceTimestamp: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objSubjectEntity = defineObject({
   apiName: "SubjectEntity",
   displayName: "Subject Entity",
   pluralDisplayName: "Subject Entitys",
-  description: "An entity subject to one or more sanctions designations or crime attributions.",
+  description: "An entity (person, organization, or vessel) that is the target of one or more designations or delistings.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,39 +161,15 @@ export const objSubjectEntity = defineObject({
     entityId: str(),
     displayName: str(),
     entityType: str(),
-    jurisdictionCode: str(),
     firstSeenTimestamp: ts(),
-    postId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDesignationNotice = defineObject({
-  apiName: "DesignationNotice",
-  displayName: "Designation Notice",
-  pluralDisplayName: "Designation Notices",
-  description: "An official notice issuing a sanctions designation or crime attribution against a subject entity.",
-  primaryKeyPropertyApiName: "noticeId",
-  titlePropertyApiName: "noticeId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    noticeId: str(),
-    issuingAuthority: str(),
-    designationType: str(),
-    legalBasis: str(),
-    issuedTimestamp: ts(),
-    isActive: bool(),
-    entityId: str(),
-    authorityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    designationCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,67 +179,22 @@ export const objDelistingEvent = defineObject({
   apiName: "DelistingEvent",
   displayName: "Delisting Event",
   pluralDisplayName: "Delisting Events",
-  description: "An event recording the removal or expiration of a prior designation.",
-  primaryKeyPropertyApiName: "delistingId",
-  titlePropertyApiName: "delistingId",
+  description: "An event recording the removal or expiration of a prior designation from the sanctions registry.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    delistingId: str(),
-    reasonCode: str(),
-    effectiveTimestamp: ts(),
-    recordedBy: str(),
-    noticeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCompetingClaimView = defineObject({
-  apiName: "CompetingClaimView",
-  displayName: "Competing Claim View",
-  pluralDisplayName: "Competing Claim Views",
-  description: "A record of conflicting or overlapping claims about a subject entity's designation status.",
-  primaryKeyPropertyApiName: "claimViewId",
-  titlePropertyApiName: "claimViewId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    claimViewId: str(),
-    claimantAuthority: str(),
-    claimPosition: str(),
-    confidenceLevel: dbl(),
-    filedTimestamp: ts(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objNetworkPost = defineObject({
-  apiName: "NetworkPost",
-  displayName: "Network Post",
-  pluralDisplayName: "Network Posts",
-  description: "A social or network post referencing a subject entity or designation event.",
-  primaryKeyPropertyApiName: "postId",
-  titlePropertyApiName: "postId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    postId: str(),
-    platformSource: str(),
-    postContent: str(),
-    postedTimestamp: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    delistingTimestamp: ts(),
+    reasonCode: str(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +204,92 @@ export const objAssertingAuthority = defineObject({
   apiName: "AssertingAuthority",
   displayName: "Asserting Authority",
   pluralDisplayName: "Asserting Authoritys",
-  description: "An authority that asserts jurisdiction or attribution over designations and claims.",
-  primaryKeyPropertyApiName: "authorityId",
-  titlePropertyApiName: "authorityId",
+  description: "A governmental or intergovernmental body that asserts authority over designations and delistings.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    authorityId: str(),
+    entityId: str(),
     authorityName: str(),
-    authorityType: str(),
-    didIdentifier: str(),
-    activeSinceTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    jurisdictionCode: str(),
+    registrationTimestamp: ts(),
+    activeStatus: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSubjectEntityDesignation = defineLink({
-  apiName: "subjectEntityDesignation",
+export const objCompetingClaimView = defineObject({
+  apiName: "CompetingClaimView",
+  displayName: "Competing Claim View",
+  pluralDisplayName: "Competing Claim Views",
+  description: "A materialized view exposing disagreement between authorities on the status of a subject entity, never issuing a verdict or score.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    claimCount: int(),
+    disagreementScore: dbl(),
+    lastUpdatedTimestamp: ts(),
+    weaveActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objNetworkPost = defineObject({
+  apiName: "NetworkPost",
+  displayName: "Network Post",
+  pluralDisplayName: "Network Posts",
+  description: "A social or open-source network post that references a subject entity or designation, ingested for contextual signal.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    postContent: str(),
+    postedTimestamp: ts(),
+    sourcePlatform: str(),
+    linkConfidence: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkDesignatedSubject = defineLink({
+  apiName: "designatedSubject",
   one: {
+    object: objDesignationNotice,
+    metadata: {
+      apiName: "subjectEntities",
+      displayName: "subjectEntities",
+      pluralDisplayName: "subjectEntities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSubjectEntity,
     metadata: {
       apiName: "designationNotices",
@@ -234,22 +298,22 @@ export const linkSubjectEntityDesignation = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objDesignationNotice,
-    metadata: {
-      apiName: "subjectEntity",
-      displayName: "subjectEntity",
-      pluralDisplayName: "subjectEntity",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDesignationDelisting = defineLink({
-  apiName: "designationDelisting",
+export const linkDelistedSubject = defineLink({
+  apiName: "delistedSubject",
   one: {
-    object: objDesignationNotice,
+    object: objDelistingEvent,
+    metadata: {
+      apiName: "subjectEntities",
+      displayName: "subjectEntities",
+      pluralDisplayName: "subjectEntities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSubjectEntity,
     metadata: {
       apiName: "delistingEvents",
       displayName: "delistingEvents",
@@ -257,21 +321,44 @@ export const linkDesignationDelisting = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objDelistingEvent,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAssertedByAuthority = defineLink({
+  apiName: "assertedByAuthority",
+  one: {
+    object: objDesignationNotice,
     metadata: {
-      apiName: "designationNotice",
-      displayName: "designationNotice",
-      pluralDisplayName: "designationNotice",
+      apiName: "assertingAuthorities",
+      displayName: "assertingAuthorities",
+      pluralDisplayName: "assertingAuthorities",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "noticeId",
+  toMany: {
+    object: objAssertingAuthority,
+    metadata: {
+      apiName: "designationNotices",
+      displayName: "designationNotices",
+      pluralDisplayName: "designationNotices",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSubjectEntityCompetingClaim = defineLink({
-  apiName: "subjectEntityCompetingClaim",
+export const linkClaimsSubject = defineLink({
+  apiName: "claimsSubject",
   one: {
+    object: objCompetingClaimView,
+    metadata: {
+      apiName: "subjectEntities",
+      displayName: "subjectEntities",
+      pluralDisplayName: "subjectEntities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSubjectEntity,
     metadata: {
       apiName: "competingClaimViews",
@@ -280,20 +367,11 @@ export const linkSubjectEntityCompetingClaim = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objCompetingClaimView,
-    metadata: {
-      apiName: "subjectEntity",
-      displayName: "subjectEntity",
-      pluralDisplayName: "subjectEntity",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkNetworkPostSubjectEntity = defineLink({
-  apiName: "networkPostSubjectEntity",
+export const linkReferencesPost = defineLink({
+  apiName: "referencesPost",
   one: {
     object: objNetworkPost,
     metadata: {
@@ -306,49 +384,72 @@ export const linkNetworkPostSubjectEntity = defineLink({
   toMany: {
     object: objSubjectEntity,
     metadata: {
-      apiName: "networkPost",
-      displayName: "networkPost",
-      pluralDisplayName: "networkPost",
+      apiName: "networkPosts",
+      displayName: "networkPosts",
+      pluralDisplayName: "networkPosts",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "postId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAssertingAuthorityDesignation = defineLink({
-  apiName: "assertingAuthorityDesignation",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kosatsuSanctionsObservatoryToRepositoryAnchor",
   one: {
-    object: objAssertingAuthority,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "designationNotices",
-      displayName: "designationNotices",
-      pluralDisplayName: "designationNotices",
+      apiName: "kosatsuSanctionsObservatoryGovernedRecords",
+      displayName: "kosatsuSanctionsObservatoryGovernedRecords",
+      pluralDisplayName: "kosatsuSanctionsObservatoryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDesignationNotice,
     metadata: {
-      apiName: "assertingAuthority",
-      displayName: "assertingAuthority",
-      pluralDisplayName: "assertingAuthority",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "authorityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kosatsuSanctionsObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kosatsuSanctionsObservatoryDomainItems",
+      displayName: "kosatsuSanctionsObservatoryDomainItems",
+      pluralDisplayName: "kosatsuSanctionsObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDesignationNotice,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIngestDesignationNotice = defineCreateObjectAction({
   objectType: objDesignationNotice,
   apiName: "ingest-designation-notice",
   displayName: "Ingest Designation Notice",
-  description: "Create or update a designation notice record from an external feed.",
+  description: "Creates a new DesignationNotice record from an ingested sanctions or crime designation source, binding validation digest and egress posture.",
   status: "active",
   parameterConfiguration: {
-    noticeId: reqStr(),
-    issuingAuthority: reqStr(),
-    designationType: reqStr(),
-    legalBasis: reqStr(),
+    entityId: reqStr(),
+    noticeText: reqStr(),
+    issuanceTimestamp: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,51 +462,13 @@ export const actionRecordDelistingEvent = defineCreateObjectAction({
   objectType: objDelistingEvent,
   apiName: "record-delisting-event",
   displayName: "Record Delisting Event",
-  description: "Log a delisting event against an existing designation notice.",
+  description: "Records a delisting event against an existing SubjectEntity, preserving the authority attribution and event history.",
   status: "active",
   parameterConfiguration: {
-    delistingId: reqStr(),
+    entityId: reqStr(),
+    delistingTimestamp: reqTs(),
     reasonCode: reqStr(),
-    effectiveTimestamp: reqTs(),
-    recordedBy: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFileCompetingClaim = defineCreateObjectAction({
-  objectType: objCompetingClaimView,
-  apiName: "file-competing-claim",
-  displayName: "File Competing Claim",
-  description: "Register a new competing claim view for a subject entity.",
-  status: "active",
-  parameterConfiguration: {
-    claimViewId: reqStr(),
-    claimantAuthority: reqStr(),
-    claimPosition: reqStr(),
-    confidenceLevel: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLinkNetworkPost = defineCreateObjectAction({
-  objectType: objNetworkPost,
-  apiName: "link-network-post",
-  displayName: "Link Network Post",
-  description: "Associate a network post with a subject entity or designation.",
-  status: "active",
-  parameterConfiguration: {
-    postId: reqStr(),
-    platformSource: reqStr(),
-    postContent: reqStr(),
-    postedTimestamp: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +481,51 @@ export const actionRegisterAssertingAuthority = defineCreateObjectAction({
   objectType: objAssertingAuthority,
   apiName: "register-asserting-authority",
   displayName: "Register Asserting Authority",
-  description: "Create or update an asserting authority record with DID verification.",
+  description: "Registers a new governmental or intergovernmental body as an asserting authority in the observatory.",
   status: "active",
   parameterConfiguration: {
-    authorityId: reqStr(),
+    entityId: reqStr(),
     authorityName: reqStr(),
-    authorityType: reqStr(),
-    didIdentifier: reqStr(),
+    jurisdictionCode: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLinkNetworkPost = defineCreateObjectAction({
+  objectType: objNetworkPost,
+  apiName: "link-network-post",
+  displayName: "Link Network Post",
+  description: "Links an ingested network post to a SubjectEntity based on entity resolution confidence.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    postContent: reqStr(),
+    postedTimestamp: reqTs(),
+    sourcePlatform: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFileCompetingClaim = defineCreateObjectAction({
+  objectType: objCompetingClaimView,
+  apiName: "file-competing-claim",
+  displayName: "File Competing Claim",
+  description: "Files a competing claim observation against a SubjectEntity, updating the disagreement view without issuing a verdict.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    claimCount: reqInt(),
+    disagreementScore: reqDbl(),
+    lastUpdatedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

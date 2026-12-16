@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace linkNetworkPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace linkNetworkPost {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,16 +47,16 @@ export namespace linkNetworkPost {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    linkConfidence: {
+      displayName: 'LinkConfidence';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'double';
     };
-    platformSource: {
-      displayName: 'PlatformSource';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     postContent: {
@@ -59,8 +71,14 @@ export namespace linkNetworkPost {
       nullable: false;
       type: 'timestamp';
     };
-    postId: {
-      displayName: 'PostId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourcePlatform: {
+      displayName: 'SourcePlatform';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,26 +98,32 @@ export namespace linkNetworkPost {
   };
 
   /**
-   * Associate a network post with a subject entity or designation.
+   * Links an ingested network post to a SubjectEntity based on entity resolution confidence.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly linkConfidence?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly platformSource: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly postContent: ActionParam.PrimitiveType<'string'>;
 
     readonly postedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly postId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcePlatform: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace linkNetworkPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Associate a network post with a subject entity or designation.
+     * Links an ingested network post to a SubjectEntity based on entity resolution confidence.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: linkNetworkPost.Params,
@@ -124,28 +148,31 @@ export namespace linkNetworkPost {
 }
 
 /**
- * Associate a network post with a subject entity or designation.
+ * Links an ingested network post to a SubjectEntity based on entity resolution confidence.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} platformSource
+ * @param {ActionParam.PrimitiveType<"double">} [linkConfidence]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} postContent
  * @param {ActionParam.PrimitiveType<"timestamp">} postedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} postId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePlatform
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface linkNetworkPost extends ActionDefinition<linkNetworkPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'linkNetworkPost';
-    description: 'Associate a network post with a subject entity or designation.';
+    description: 'Links an ingested network post to a SubjectEntity based on entity resolution confidence.';
     displayName: 'Link Network Post';
     modifiedEntities: {
       NetworkPost: {

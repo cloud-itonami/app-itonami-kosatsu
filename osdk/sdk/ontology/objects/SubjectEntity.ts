@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DesignationNotice } from './DesignationNotice.js';
+import type { DelistingEvent } from './DelistingEvent.js';
 import type { CompetingClaimView } from './CompetingClaimView.js';
 import type { NetworkPost } from './NetworkPost.js';
 import type {
@@ -19,7 +20,9 @@ import type {
 
 export namespace SubjectEntity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'designationCount'
     | 'displayName'
     | 'egressPermitted'
     | 'entityId'
@@ -27,24 +30,37 @@ export namespace SubjectEntity {
     | 'executionMode'
     | 'firstSeenTimestamp'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'postId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly competingClaimViews: CompetingClaimView.ObjectSet;
-    readonly designationNotices: DesignationNotice.ObjectSet;
-    readonly networkPost: $SingleLinkAccessor<NetworkPost>;
+    readonly competingClaimViews: $SingleLinkAccessor<CompetingClaimView>;
+    readonly delistingEvents: $SingleLinkAccessor<DelistingEvent>;
+    readonly designationNotices: $SingleLinkAccessor<DesignationNotice>;
+    readonly networkPosts: $SingleLinkAccessor<NetworkPost>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DesignationCount'
+     */
+    readonly designationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +106,15 @@ export namespace SubjectEntity {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +157,7 @@ export interface SubjectEntity extends $ObjectTypeDefinition {
     strictProps: SubjectEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubjectEntity';
-    description: 'An entity subject to one or more sanctions designations or crime attributions.';
+    description: 'An entity (person, organization, or vessel) that is the target of one or more designations or delistings.';
     displayName: 'Subject Entity';
     icon: {
       type: 'blueprint';
@@ -150,15 +166,16 @@ export interface SubjectEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      competingClaimViews: $ObjectMetadata.Link<CompetingClaimView, true>;
-      designationNotices: $ObjectMetadata.Link<DesignationNotice, true>;
-      networkPost: $ObjectMetadata.Link<NetworkPost, false>;
+      competingClaimViews: $ObjectMetadata.Link<CompetingClaimView, false>;
+      delistingEvents: $ObjectMetadata.Link<DelistingEvent, false>;
+      designationNotices: $ObjectMetadata.Link<DesignationNotice, false>;
+      networkPosts: $ObjectMetadata.Link<NetworkPost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +184,21 @@ export interface SubjectEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DesignationCount'
+       */
+      designationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +244,15 @@ export interface SubjectEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'RepositoryAnchorId'
        */
-      postId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

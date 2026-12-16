@@ -17,35 +17,32 @@ import type {
 
 export namespace AssertingAuthority {
   export type PropertyKeys =
-    | 'activeSinceTimestamp'
-    | 'authorityId'
+    | 'activeStatus'
     | 'authorityName'
-    | 'authorityType'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didIdentifier'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'jurisdictionCode'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly designationNotices: DesignationNotice.ObjectSet;
+    readonly designationNotices: $SingleLinkAccessor<DesignationNotice>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveSinceTimestamp'
+     *   display name: 'ActiveStatus'
      */
-    readonly activeSinceTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AuthorityId'
-     */
-    readonly authorityId: $PropType['string'];
+    readonly activeStatus: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -55,9 +52,9 @@ export namespace AssertingAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +64,15 @@ export namespace AssertingAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
-     */
-    readonly didIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,6 +85,30 @@ export namespace AssertingAuthority {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JurisdictionCode'
+     */
+    readonly jurisdictionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AssertingAuthority';
-  primaryKeyApiName: 'authorityId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AssertingAuthority.ObjectSet;
     props: AssertingAuthority.Props;
     linksType: AssertingAuthority.Links;
     strictProps: AssertingAuthority.StrictProps;
-    requiredProps: 'authorityId';
+    requiredProps: 'entityId';
     apiName: 'AssertingAuthority';
-    description: 'An authority that asserts jurisdiction or attribution over designations and claims.';
+    description: 'A governmental or intergovernmental body that asserts authority over designations and delistings.';
     displayName: 'Asserting Authority';
     icon: {
       type: 'blueprint';
@@ -139,30 +160,24 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      designationNotices: $ObjectMetadata.Link<DesignationNotice, true>;
+      designationNotices: $ObjectMetadata.Link<DesignationNotice, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'authorityId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveSinceTimestamp'
+       *   display name: 'ActiveStatus'
        */
-      activeSinceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AuthorityId'
-       */
-      authorityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +187,9 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityType'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +199,15 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
-       */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +223,30 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'JurisdictionCode'
+       */
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -220,7 +259,7 @@ export interface AssertingAuthority extends $ObjectTypeDefinition {
     };
     rid: 'ri.AssertingAuthority';
     status: 'ACTIVE';
-    titleProperty: 'authorityId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const AssertingAuthority = {
   type: 'object',
   apiName: 'AssertingAuthority',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'authorityId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AssertingAuthority',

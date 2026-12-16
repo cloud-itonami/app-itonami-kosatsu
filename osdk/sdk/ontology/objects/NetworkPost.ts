@@ -17,15 +17,18 @@ import type {
 
 export namespace NetworkPost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'platformSource'
+    | 'linkConfidence'
+    | 'ontologyVerificationState'
     | 'postContent'
     | 'postedTimestamp'
-    | 'postId'
+    | 'repositoryAnchorId'
+    | 'sourcePlatform'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace NetworkPost {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +58,12 @@ export namespace NetworkPost {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,15 +76,15 @@ export namespace NetworkPost {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'LinkConfidence'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly linkConfidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlatformSource'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platformSource: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +100,15 @@ export namespace NetworkPost {
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly postId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePlatform'
+     */
+    readonly sourcePlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface NetworkPost extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NetworkPost';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NetworkPost.ObjectSet;
     props: NetworkPost.Props;
     linksType: NetworkPost.Links;
     strictProps: NetworkPost.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'NetworkPost';
-    description: 'A social or network post referencing a subject entity or designation event.';
+    description: 'A social or open-source network post that references a subject entity or designation, ingested for contextual signal.';
     displayName: 'Network Post';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface NetworkPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       subjectEntities: $ObjectMetadata.Link<SubjectEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +193,12 @@ export interface NetworkPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,15 +211,15 @@ export interface NetworkPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'LinkConfidence'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      linkConfidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlatformSource'
+       *   display name: 'OntologyVerificationState'
        */
-      platformSource: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +235,15 @@ export interface NetworkPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'RepositoryAnchorId'
        */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePlatform'
+       */
+      sourcePlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface NetworkPost extends $ObjectTypeDefinition {
     };
     rid: 'ri.NetworkPost';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const NetworkPost = {
   type: 'object',
   apiName: 'NetworkPost',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NetworkPost',

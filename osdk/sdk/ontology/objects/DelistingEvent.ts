@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DesignationNotice } from './DesignationNotice.js';
+import type { SubjectEntity } from './SubjectEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace DelistingEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'delistingId'
-    | 'effectiveTimestamp'
+    | 'delistingTimestamp'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'noticeId'
+    | 'ontologyVerificationState'
     | 'reasonCode'
-    | 'recordedBy'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly designationNotice: $SingleLinkAccessor<DesignationNotice>;
+    readonly subjectEntities: SubjectEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,21 +51,21 @@ export namespace DelistingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'DelistingId'
+     *   display name: 'DelistingTimestamp'
      */
-    readonly delistingId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveTimestamp'
-     */
-    readonly effectiveTimestamp: $PropType['timestamp'] | undefined;
+    readonly delistingTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,9 +81,9 @@ export namespace DelistingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'NoticeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly noticeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +93,15 @@ export namespace DelistingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +135,16 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DelistingEvent';
-  primaryKeyApiName: 'delistingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DelistingEvent.ObjectSet;
     props: DelistingEvent.Props;
     linksType: DelistingEvent.Links;
     strictProps: DelistingEvent.StrictProps;
-    requiredProps: 'delistingId';
+    requiredProps: 'entityId';
     apiName: 'DelistingEvent';
-    description: 'An event recording the removal or expiration of a prior designation.';
+    description: 'An event recording the removal or expiration of a prior designation from the sanctions registry.';
     displayName: 'Delisting Event';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      designationNotice: $ObjectMetadata.Link<DesignationNotice, false>;
+      subjectEntities: $ObjectMetadata.Link<SubjectEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'delistingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,21 +180,21 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DelistingId'
+       *   display name: 'DelistingTimestamp'
        */
-      delistingId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveTimestamp'
-       */
-      effectiveTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      delistingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +210,9 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NoticeId'
+       *   display name: 'OntologyVerificationState'
        */
-      noticeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +222,15 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface DelistingEvent extends $ObjectTypeDefinition {
     };
     rid: 'ri.DelistingEvent';
     status: 'ACTIVE';
-    titleProperty: 'delistingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const DelistingEvent = {
   type: 'object',
   apiName: 'DelistingEvent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'delistingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DelistingEvent',

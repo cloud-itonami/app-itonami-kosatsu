@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SubjectEntity } from './SubjectEntity.js';
-import type { DelistingEvent } from './DelistingEvent.js';
 import type { AssertingAuthority } from './AssertingAuthority.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,46 +20,40 @@ import type {
 
 export namespace DesignationNotice {
   export type PropertyKeys =
-    | 'authorityId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designationType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuedTimestamp'
-    | 'issuingAuthority'
-    | 'legalBasis'
-    | 'noticeId'
+    | 'issuanceTimestamp'
+    | 'noticeText'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assertingAuthority: $SingleLinkAccessor<AssertingAuthority>;
-    readonly delistingEvents: DelistingEvent.ObjectSet;
-    readonly subjectEntity: $SingleLinkAccessor<SubjectEntity>;
+    readonly assertingAuthorities: AssertingAuthority.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly subjectEntities: SubjectEntity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DesignationType'
-     */
-    readonly designationType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,7 +65,7 @@ export namespace DesignationNotice {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,33 +81,33 @@ export namespace DesignationNotice {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IssuanceTimestamp'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly issuanceTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'NoticeText'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly noticeText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalBasis'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalBasis: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoticeId'
+     *   display name: 'StatusLabel'
      */
-    readonly noticeId: $PropType['string'];
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +141,16 @@ export interface DesignationNotice extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DesignationNotice';
-  primaryKeyApiName: 'noticeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DesignationNotice.ObjectSet;
     props: DesignationNotice.Props;
     linksType: DesignationNotice.Links;
     strictProps: DesignationNotice.StrictProps;
-    requiredProps: 'noticeId';
+    requiredProps: 'entityId';
     apiName: 'DesignationNotice';
-    description: 'An official notice issuing a sanctions designation or crime attribution against a subject entity.';
+    description: 'A formal sanctions or crime designation event issued by an asserting authority, preserving the original notice text and provenance.';
     displayName: 'Designation Notice';
     icon: {
       type: 'blueprint';
@@ -164,38 +159,33 @@ export interface DesignationNotice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assertingAuthority: $ObjectMetadata.Link<AssertingAuthority, false>;
-      delistingEvents: $ObjectMetadata.Link<DelistingEvent, true>;
-      subjectEntity: $ObjectMetadata.Link<SubjectEntity, false>;
+      assertingAuthorities: $ObjectMetadata.Link<AssertingAuthority, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      subjectEntities: $ObjectMetadata.Link<SubjectEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'noticeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityId'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DesignationType'
-       */
-      designationType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +197,7 @@ export interface DesignationNotice extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,33 +213,33 @@ export interface DesignationNotice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IssuanceTimestamp'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      issuanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'NoticeText'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      noticeText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalBasis'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoticeId'
+       *   display name: 'StatusLabel'
        */
-      noticeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +255,7 @@ export interface DesignationNotice extends $ObjectTypeDefinition {
     };
     rid: 'ri.DesignationNotice';
     status: 'ACTIVE';
-    titleProperty: 'noticeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +265,7 @@ export const DesignationNotice = {
   type: 'object',
   apiName: 'DesignationNotice',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'noticeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DesignationNotice',

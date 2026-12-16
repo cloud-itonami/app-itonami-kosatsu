@@ -17,54 +17,50 @@ import type {
 
 export namespace CompetingClaimView {
   export type PropertyKeys =
-    | 'claimantAuthority'
-    | 'claimPosition'
-    | 'claimViewId'
-    | 'confidenceLevel'
+    | 'canonicalTargetId'
+    | 'claimCount'
     | 'createdAt'
+    | 'disagreementScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filedTimestamp'
     | 'governanceStatus'
+    | 'lastUpdatedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'weaveActive';
 
   export interface Links {
-    readonly subjectEntity: $SingleLinkAccessor<SubjectEntity>;
+    readonly subjectEntities: SubjectEntity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimantAuthority'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimantAuthority: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimPosition'
+     *   display name: 'ClaimCount'
      */
-    readonly claimPosition: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClaimViewId'
-     */
-    readonly claimViewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceLevel'
-     */
-    readonly confidenceLevel: $PropType['double'] | undefined;
+    readonly claimCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisagreementScore'
+     */
+    readonly disagreementScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -76,7 +72,7 @@ export namespace CompetingClaimView {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +82,27 @@ export namespace CompetingClaimView {
     /**
      *   property status: active
      *
-     *   display name: 'FiledTimestamp'
-     */
-    readonly filedTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdatedTimestamp'
+     */
+    readonly lastUpdatedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +115,12 @@ export namespace CompetingClaimView {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WeaveActive'
+     */
+    readonly weaveActive: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +142,16 @@ export interface CompetingClaimView extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CompetingClaimView';
-  primaryKeyApiName: 'claimViewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CompetingClaimView.ObjectSet;
     props: CompetingClaimView.Props;
     linksType: CompetingClaimView.Links;
     strictProps: CompetingClaimView.StrictProps;
-    requiredProps: 'claimViewId';
+    requiredProps: 'entityId';
     apiName: 'CompetingClaimView';
-    description: "A record of conflicting or overlapping claims about a subject entity's designation status.";
+    description: 'A materialized view exposing disagreement between authorities on the status of a subject entity, never issuing a verdict or score.';
     displayName: 'Competing Claim View';
     icon: {
       type: 'blueprint';
@@ -146,48 +160,42 @@ export interface CompetingClaimView extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      subjectEntity: $ObjectMetadata.Link<SubjectEntity, false>;
+      subjectEntities: $ObjectMetadata.Link<SubjectEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'claimViewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimantAuthority'
+       *   display name: 'CanonicalTargetId'
        */
-      claimantAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimPosition'
+       *   display name: 'ClaimCount'
        */
-      claimPosition: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClaimViewId'
-       */
-      claimViewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceLevel'
-       */
-      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      claimCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisagreementScore'
+       */
+      disagreementScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,7 +207,7 @@ export interface CompetingClaimView extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +217,27 @@ export interface CompetingClaimView extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiledTimestamp'
-       */
-      filedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdatedTimestamp'
+       */
+      lastUpdatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,10 +250,16 @@ export interface CompetingClaimView extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WeaveActive'
+       */
+      weaveActive: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.CompetingClaimView';
     status: 'ACTIVE';
-    titleProperty: 'claimViewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const CompetingClaimView = {
   type: 'object',
   apiName: 'CompetingClaimView',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'claimViewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CompetingClaimView',
